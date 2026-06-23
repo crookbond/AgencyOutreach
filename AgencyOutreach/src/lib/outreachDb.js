@@ -37,6 +37,7 @@ export function persistOutreachDB(db) {
   const data = db.export()
   const b64 = btoa(String.fromCharCode(...data))
   localStorage.setItem(OUTREACH_DB_KEY, b64)
+  window.dispatchEvent(new CustomEvent('outreach-db-updated'))
 }
 
 export async function openOutreachDB() {

@@ -156,6 +156,23 @@ export default function NeuralAdsAgent() {
     })();
   }, []);
 
+  useEffect(() => {
+    const reload = async () => {
+      const SQL = await loadSqlJs();
+      const stored = localStorage.getItem("neural_ads_db");
+      if (!stored) return;
+      try {
+        const buf = Uint8Array.from(atob(stored), c => c.charCodeAt(0));
+        const db = new SQL.Database(buf);
+        dbRef.current = db;
+        loadProspectsFromDB(db);
+        loadLogFromDB(db);
+      } catch { /* ignore */ }
+    };
+    window.addEventListener("outreach-db-updated", reload);
+    return () => window.removeEventListener("outreach-db-updated", reload);
+  }, []);
+
   const persistDB = useCallback(() => {
     if (!dbRef.current) return;
     persistOutreachDB(dbRef.current);
