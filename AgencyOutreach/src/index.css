@@ -1,0 +1,117 @@
+/* ── CSS variables — mirrors Claude artifact design tokens ── */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  --color-text-primary:     #1a1a1a;
+  --color-text-secondary:   #6b7280;
+  --color-text-success:     #0f6e56;
+  --color-text-danger:      #b91c1c;
+  --color-text-warning:     #92400e;
+  --color-text-info:        #1e40af;
+
+  --color-background-primary:   #ffffff;
+  --color-background-secondary: #f9fafb;
+  --color-background-success:   #ecfdf5;
+  --color-background-danger:    #fef2f2;
+  --color-background-warning:   #fffbeb;
+  --color-background-info:      #eff6ff;
+
+  --color-border-tertiary:  #e5e7eb;
+  --color-border-secondary: #d1d5db;
+  --color-border-danger:    #fca5a5;
+  --color-border-warning:   #fcd34d;
+
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: #f3f4f6;
+  min-height: 100vh;
+}
+
+/* ── App shell ── */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: #ffffff;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  background: #185FA5;
+  color: #fff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.logo-sub {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin-left: 4px;
+}
+
+.app-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-tab {
+  padding: 6px 14px;
+  border: 0.5px solid transparent;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  cursor: pointer;
+  background: none;
+  color: var(--color-text-secondary);
+  transition: all 0.15s;
+}
+
+.nav-tab:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.nav-tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-tertiary); }
+
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
